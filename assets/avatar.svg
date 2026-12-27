@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7c1d7"/><stop offset="1" stop-color="#9175a8"/></linearGradient><linearGradient id="hair" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset="1" stop-color="#bd8036"/></linearGradient></defs>
+<rect width="240" height="240" fill="url(#bg)"/>
+<path d="M34 240V110Q30 22 120 19q90 3 86 91v130z" fill="url(#hair)"/>
+<path d="M64 110q0-66 56-66t56 66v59q-8 51-56 51t-56-51z" fill="#f1c5a7"/>
+<path d="M59 115Q43 42 108 28q67-13 80 60-24-20-48-19-31 1-49 23-13 15-32 23z" fill="url(#hair)"/>
+<path d="M66 111q-13 59 4 96-29-11-32-45-3-34 28-51zm108 0q17 52-4 96 29-11 31-45 2-34-27-51z" fill="#d2a052"/>
+<ellipse cx="96" cy="127" rx="5" ry="4" fill="#493a39"/><ellipse cx="144" cy="127" rx="5" ry="4" fill="#493a39"/>
+<path d="M108 152q12 9 24 0" fill="none" stroke="#a85d63" stroke-width="4" stroke-linecap="round"/>
+<path d="M74 240q4-55 46-59 42 4 46 59" fill="#5a526f"/>
+<path d="M105 178l15 18 15-18" fill="#f1c5a7"/>
+</svg>
