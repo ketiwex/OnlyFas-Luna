@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e17">
+<meta name="description" content="Conheça o espaço exclusivo de Luna Martins.">
+<title>Luna Martins — Clube+</title>
+<style>
+:root{color-scheme:dark;--bg:#100e17;--panel:#191622;--panel2:#211b2a;--text:#f8f5fa;--muted:#aaa2b2;--pink:#f06aa7;--purple:#a66be8;--line:#332b3b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#57304e 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.shell{width:min(100% - 32px,1040px);margin:auto}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:850;letter-spacing:.2px}
+.brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 7px 24px #e75b9b44}
+.header-note{font-size:12px;color:var(--muted)}
+main{padding:38px 0 54px}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:24px;align-items:start}
+.profile-card,.subscribe-card,.preview-card{background:linear-gradient(155deg,#201b29,#17141e);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 22px 65px #0004}
+.cover{height:210px;position:relative;overflow:hidden;background:linear-gradient(120deg,#6d3e66,#3b3155 55%,#282b45)}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+.cover:before{width:300px;height:300px;right:-55px;top:-180px;background:#ffacd455}
+.cover:after{width:220px;height:220px;left:15%;bottom:-180px;background:#b47cff55}
+.cover-label{position:absolute;right:20px;bottom:16px;color:#ffffffb8;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.profile-content{padding:0 30px 28px}
+.avatar-wrap{margin-top:-62px;position:relative;width:124px;height:124px}
+.avatar{width:124px;height:124px;border-radius:50%;border:5px solid #201b29;object-fit:cover;background:#44334c}
+.online{position:absolute;right:9px;bottom:9px;width:17px;height:17px;border-radius:50%;background:#54d69a;border:3px solid #201b29}
+.name-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:15px}
+h1{font-size:29px;line-height:1.15;margin:0;letter-spacing:-.8px}
+.verified{display:inline-flex;align-items:center;gap:4px;color:#a8d9ff;font-size:11px;font-weight:750;background:#25394b;padding:4px 8px;border-radius:20px}
+.handle{color:var(--muted);font-size:13px;margin-top:5px}
+.bio{color:#ded8e4;max-width:520px;margin:18px 0 21px;font-size:14px}
+.stats{display:flex;gap:30px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat strong{display:block;font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+.section-title{font-size:13px;font-weight:800;margin:22px 0 12px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.perk{display:flex;align-items:center;gap:9px;background:#ffffff06;border:1px solid #ffffff0c;padding:11px;border-radius:12px;font-size:12px;color:#e5deea}
+.perk-icon{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:9px;background:#63334f;color:#ffadd0;font-size:14px}
+.side{display:grid;gap:16px;position:sticky;top:20px}
+.subscribe-card{padding:25px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:#f2a4c8;font-weight:850}
+h2{font-size:22px;letter-spacing:-.4px;margin:7px 0 4px}
+.subtext{font-size:12px;color:var(--muted);margin:0 0 19px}
+.plan{border:1px solid #64405a;background:linear-gradient(145deg,#302033,#241d2d);border-radius:16px;padding:18px}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plan-name{font-size:14px;font-weight:800}
+.plan-tag{font-size:10px;color:#ffc4dc;background:#60344e;border-radius:20px;padding:5px 9px}
+.price{font-size:34px;font-weight:900;letter-spacing:-1.5px;margin:13px 0 2px}
+.price small{font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.billing{font-size:11px;color:var(--muted)}
+.includes{padding:14px 0 2px;margin:0;list-style:none;font-size:12px;color:#e4dce8}
+.includes li{margin:9px 0}.includes li:before{content:"✓";color:#ff8fbd;font-weight:900;margin-right:9px}
+.subscribe{display:block;width:100%;margin-top:16px;border:0;border-radius:13px;padding:15px 12px;background:linear-gradient(100deg,#ef639f,#a965df);color:#fff;font-size:14px;font-weight:850;text-align:center;cursor:pointer;box-shadow:0 9px 25px #d34c9133}
+.subscribe:hover{filter:brightness(1.08)}.subscribe:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.disclaimer{text-align:center;font-size:10px;color:#9991a2;margin:11px 5px 0}
+.preview-card{padding:20px}.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.preview-head strong{font-size:13px}.locked{font-size:10px;color:#ffc0dc;background:#4b2b43;padding:5px 8px;border-radius:20px}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.preview-tile{min-height:92px;border-radius:12px;background:linear-gradient(135deg,#3a2d45,#282b42);display:grid;place-items:center;color:#cfc1d8;font-size:22px;position:relative;overflow:hidden}
+.preview-tile:nth-child(2){background:linear-gradient(135deg,#57344c,#302a46)}.preview-tile:nth-child(3){background:linear-gradient(135deg,#383b58,#28283d)}.preview-tile:nth-child(4){background:linear-gradient(135deg,#5b3a56,#302b48)}
+.preview-tile span{position:absolute;bottom:7px;left:9px;font-size:9px;letter-spacing:.5px;color:#ffffffc9}
+footer{border-top:1px solid #ffffff12;padding:20px 0 30px;text-align:center;color:#81798a;font-size:10px}
+footer p{margin:4px 0}
+@media(max-width:760px){main{padding-top:22px}.layout{grid-template-columns:1fr;gap:16px}.side{position:static}.cover{height:170px}.profile-content{padding-left:22px;padding-right:22px}.subscribe-card{padding:21px}}
+@media(max-width:390px){.stats{gap:20px}.perks{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><span class="brand-icon">✦</span><span>clube+</span></div>
+  <div class="header-note">criadora maior de idade</div>
+</header>
+<main>
+<div class="layout">
+  <section class="profile-card" aria-label="Perfil da criadora">
+    <div class="cover"><span class="cover-label">um espaço especial</span></div>
+    <div class="profile-content">
+      <div class="avatar-wrap">
+        <img class="avatar" src="assets/avatar.svg" alt="Retrato ilustrado de Luna, personagem fictícia adulta">
+        <span class="online" title="Disponível"></span>
+      </div>
+      <div class="name-row"><h1>Luna Martins</h1><span class="verified">✓ PERFIL VERIFICADO</span></div>
+      <div class="handle">@luna.martins · Criadora de conteúdo</div>
+      <p class="bio">Oi! Seja bem-vindo ao meu cantinho. Aqui compartilho conteúdo adulto para quem   assina meu trabalho. ✨</p>
+      <div class="stats">
+        <div class="stat"><strong>44</strong><span>publicações</span></div>
+        <div class="stat"><strong>8,2 mil</strong><span>seguidores</span></div>
+        <div class="stat"><strong>Semanal</strong><span>novidades</span></div>
+      </div>
+      <div class="section-title">O que você encontra aqui</div>
+      <div class="perks">
+        <div class="perk"><span class="perk-icon">✦</span><span>Publicações exclusivas</span></div>
+        <div class="perk"><span class="perk-icon">▣</span><span>Vídeos e fotos todo dia</span></div>
+        <div class="perk"><span class="perk-icon">♡</span><span>Você conversando diretamente comigo</span></div>
+        <div class="perk"><span class="perk-icon">☰</span><span>Eu toda peladinha sendo sua cadela</span></div>
+      </div>
+    </div>
+  </section>
+  <aside class="side">
+    <section class="subscribe-card" aria-label="Plano de assinatura">
+      <div class="eyebrow">Acesso exclusivo</div>
+      <h2>Faça parte de mim</h2>
+      <p class="subtext">Me veja exclusivamente como você quiser🔥🫣</p>
+      <div class="plan">
+        <div class="plan-top"><span class="plan-name">Assinatura mensal</span><span class="plan-tag">MAIS SIMPLES</span></div>
+        <div class="price">R$ 5,90 <small>/ por mês</small></div>
+        <div class="billing">Cobrança mensal — demonstração visual</div>
+        <ul class="includes">
+          <li>Acesso à publicações exclusivas</li>
+          <li>Novidades picantes diariamente</li>
+          <li>Acesso enquanto a assinatura estiver ativa</li>
+        </ul>
+      </div>
+      <button class="subscribe" type="button" aria-label="Assinar por cinco reais e noventa centavos por mês">Assinar R$ 5,90 / por mês</button>
+      <p class="disclaimer">A assinatura pode ser cancelada futuramente.</p>
+    </section>
+    <section class="preview-card">
+      <div class="preview-head"><strong>Uma prévia de tudo que eu faço 👀</strong><span class="locked">CONTEÚDO DEMO</span></div>
+      <div class="preview-grid">
+        <div class="preview-tile">✧<span>BASTIDORES</span></div>
+        <div class="preview-tile">♡<span>FOTINHAS +18</span></div>
+        <div class="preview-tile">▧<span>VÍDEOS QUENTES 👀</span></div>
+        <div class="preview-tile">✦<span>EXTRAS</span></div>
+      </div>
+    </section>
+  </aside>
+</div>
+</main>
+<footer>
+  <p>© 2026 OnlyFas.</p>
+  <p>Perfil de Luna Martins.</p>
+</footer>
+</div>
+</body>
+</html>
