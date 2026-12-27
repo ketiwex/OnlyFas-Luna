@@ -66,6 +66,16 @@ footer p{margin:4px 0}
 @media(max-width:390px){.stats{gap:20px}.perks{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
 </head>
+  <script>
+  const btnAssinar = document.getElementById('btnAssinar');
+  const paginaPagamento = document.getElementById('pagamento'); // troque pelo id da sua página
+
+  btnAssinar.addEventListener('click', () => {
+    paginaPagamento.hidden = false;
+    paginaPagamento.classList.add('aberto');
+    btnAssinar.setAttribute('aria-expanded', 'true');
+  });
+  </script>
 <body>
 <div class="shell">
 <header>
@@ -113,7 +123,7 @@ footer p{margin:4px 0}
           <li>Acesso enquanto a assinatura estiver ativa</li>
         </ul>
       </div>
-      <button class="subscribe" type="button" aria-label="Assinar por cinco reais e noventa centavos por mês">Assinar R$ 5,90 / por mês</button>
+      <button class="subscribe" id="btnAssinar" type="button" aria-haspopup="dialog" aria-controls="pagamento" aria-label="Assinar por cinco reais e noventa centavos por mês">Assinar R$ 5,90 / por mês</button>
       <p class="disclaimer">A assinatura pode ser cancelada futuramente.</p>
     </section>
     <section class="preview-card">
