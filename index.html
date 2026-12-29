@@ -233,6 +233,17 @@ footer p{margin:4px 0}
   </div>
 </div>
 
-<script type="module" src="/src/main.js"></script>
+<script>
+document.getElementById("btnAssinar").addEventListener("click", () => {
+    const pagamento = document.getElementById("pagamento");
+
+    if (pagamento) {
+        pagamento.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+});
+</script>
 </body>
 </html>
