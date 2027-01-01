@@ -65,8 +65,7 @@ footer p{margin:4px 0}
 
 /* ===== PAGAMENTO ===== */
 [hidden]{display:none!important}
-.pay-overlay { position: fixed; inset: 0; z-index: 60; display: grid; ... }
-.pay-overlay.open{display:grid}
+.pay-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:#08070c;background:radial-gradient(ellipse at 50% 0,#3d2438 0,#08070cdd 60%,#08070cf5);backdrop-filter:blur(6px);overflow-y:auto;animation:fade .18s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .pay-sheet{width:min(100%,430px);background:linear-gradient(160deg,#221c2b,#17141e);border:1px solid #4a3450;border-radius:22px;padding:24px;box-shadow:0 30px 80px #000a;animation:rise .22s ease}
@@ -115,7 +114,6 @@ footer p{margin:4px 0}
 <body>
 <div class="shell">
 <header>
-  <div class="pay-overlay" id="pagamento" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
   <div class="brand"><span class="brand-icon">✦</span><span>clube+</span></div>
   <div class="header-note">criadora maior de idade</div>
 </header>
@@ -182,7 +180,7 @@ footer p{margin:4px 0}
 </div>
 
 <!-- ===== MODAL DE PAGAMENTO ===== -->
-<div class="pay-overlay" id="pagamento" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+<div class="pay-overlay" id="pagamento" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
   <div class="pay-sheet" role="document" tabindex="-1">
     <div id="payBody">
       <div class="pay-head">
@@ -237,6 +235,7 @@ footer p{margin:4px 0}
     </div>
   </div>
 </div>
+
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
