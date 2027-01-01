@@ -65,10 +65,12 @@ footer p{margin:4px 0}
 
 /* ===== PAGAMENTO ===== */
 [hidden]{display:none!important}
-.pay-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:#08070c;background:radial-gradient(ellipse at 50% 0,#3d2438 0,#08070cdd 60%,#08070cf5);backdrop-filter:blur(6px);overflow-y:auto;animation:fade .18s ease}
+.pay-overlay{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;background:#08070c;background:radial-gradient(ellipse at 50% 0,#3d2438 0,#08070cdd 60%,#08070cf5);backdrop-filter:blur(6px);overflow-y:auto;animation:fade .18s ease}
+.pay-overlay.open{display:grid}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .pay-sheet{width:min(100%,430px);background:linear-gradient(160deg,#221c2b,#17141e);border:1px solid #4a3450;border-radius:22px;padding:24px;box-shadow:0 30px 80px #000a;animation:rise .22s ease}
+.pay-sheet:focus{outline:0}
 .pay-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .pay-close{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff1c;background:#ffffff08;color:#e7dfec;font-size:14px;cursor:pointer;display:grid;place-items:center}
 .pay-close:hover{background:#ffffff16}
@@ -104,8 +106,10 @@ footer p{margin:4px 0}
 .success .recap{text-align:left;font-size:11.5px;color:#cfc4d8;background:#ffffff07;border:1px solid #ffffff12;border-radius:12px;padding:12px 14px;margin-bottom:18px}
 .success .recap b{color:#fff}
 .success .recap div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.success .recap b{overflow-wrap:anywhere;text-align:right}
 @media(max-width:760px){main{padding-top:22px}.layout{grid-template-columns:1fr;gap:16px}.side{position:static}.cover{height:170px}.profile-content{padding-left:22px;padding-right:22px}.subscribe-card{padding:21px}}
 @media(max-width:390px){.stats{gap:20px}.perks{grid-template-columns:1fr}h1{font-size:25px}.pay-sheet{padding:20px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -125,7 +129,7 @@ footer p{margin:4px 0}
       </div>
       <div class="name-row"><h1>Luna Martins</h1><span class="verified">✓ PERFIL VERIFICADO</span></div>
       <div class="handle">@luna.martins · Criadora de conteúdo</div>
-      <p class="bio">Oi! Seja bem-vindo ao meu cantinho. Aqui compartilho conteúdo adulto para quem   assina meu trabalho. ✨</p>
+      <p class="bio">Oi! Seja bem-vindo ao meu cantinho. Aqui compartilho conteúdo adulto para quem assina meu trabalho. ✨</p>
       <div class="stats">
         <div class="stat"><strong>44</strong><span>publicações</span></div>
         <div class="stat"><strong>8,2 mil</strong><span>seguidores</span></div>
@@ -150,12 +154,12 @@ footer p{margin:4px 0}
         <div class="price">R$ 5,90 <small>/ por mês</small></div>
         <div class="billing">Cobrança mensal — demonstração visual</div>
         <ul class="includes">
-          <li>Acesso à publicações exclusivas</li>
+          <li>Acesso às publicações exclusivas</li>
           <li>Novidades picantes diariamente</li>
           <li>Acesso enquanto a assinatura estiver ativa</li>
         </ul>
       </div>
-      <button class="subscribe" id="btnAssinar" type="button" aria-haspopup="dialog" aria-controls="pagamento" aria-label="Assinar por cinco reais e noventa centavos por mês">Assinar R$ 5,90 / por mês</button>
+      <button class="subscribe" id="btnAssinar" type="button" data-open="pagamento" aria-haspopup="dialog" aria-controls="pagamento" aria-label="Assinar por cinco reais e noventa centavos por mês">Assinar R$ 5,90 / por mês</button>
       <p class="disclaimer">A assinatura pode ser cancelada futuramente.</p>
     </section>
     <section class="preview-card">
@@ -177,15 +181,15 @@ footer p{margin:4px 0}
 </div>
 
 <!-- ===== MODAL DE PAGAMENTO ===== -->
-<div class="pay-overlay" id="pagamento" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden>
-  <div class="pay-sheet" role="document">
+<div class="pay-overlay" id="pagamento" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="pay-sheet" role="document" tabindex="-1">
     <div id="payBody">
       <div class="pay-head">
         <div>
           <div class="eyebrow">Pagamento seguro</div>
           <h2 id="payTitle">Assinatura mensal</h2>
         </div>
-        <button class="pay-close" id="btnFechar" type="button" aria-label="Fechar pagamento">✕</button>
+        <button class="pay-close" id="btnFechar" type="button" data-close="pagamento" aria-label="Fechar pagamento">✕</button>
       </div>
 
       <div class="pay-total">R$ 5,90 <small>/ mês</small></div>
@@ -199,7 +203,7 @@ footer p{margin:4px 0}
       <form id="payForm" novalidate autocomplete="on">
         <div class="field" id="f-nome">
           <label for="nome">Nome completo</label>
-          <input id="nome" name="nome" type="text" placeholder="Como está no cartão" autocomplete="name" maxlength="60">
+          <input id="nome" name="nome" type="text" placeholder="Como está no cartão" autocomplete="name" maxlength="60" data-autofocus>
           <span class="err">Digite seu nome completo.</span>
         </div>
         <div class="field" id="f-email">
@@ -232,6 +236,6 @@ footer p{margin:4px 0}
     </div>
   </div>
 </div>
-  <script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>
