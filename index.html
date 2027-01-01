@@ -65,7 +65,7 @@ footer p{margin:4px 0}
 
 /* ===== PAGAMENTO ===== */
 [hidden]{display:none!important}
-.pay-overlay{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;background:#08070c;background:radial-gradient(ellipse at 50% 0,#3d2438 0,#08070cdd 60%,#08070cf5);backdrop-filter:blur(6px);overflow-y:auto;animation:fade .18s ease}
+.pay-overlay { position: fixed; inset: 0; z-index: 60; display: grid; ... }
 .pay-overlay.open{display:grid}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
@@ -115,6 +115,7 @@ footer p{margin:4px 0}
 <body>
 <div class="shell">
 <header>
+  <div class="pay-overlay" id="pagamento" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
   <div class="brand"><span class="brand-icon">✦</span><span>clube+</span></div>
   <div class="header-note">criadora maior de idade</div>
 </header>
